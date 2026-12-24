@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A CI pipeline for the team's simulator &middot; Matthew Bairstow</title>
+    <meta name="description" content="A GitLab CI pipeline for USiM, University of Strathclyde Motorsport's driverless simulator: lint, build, a smoke test that runs the simulator, docs and Docker image rebuilds.">
+    <link rel="canonical" href="https://matthewbairstow.dev/usim-pipeline.html">
+    <meta property="og:title" content="A CI pipeline for the team's simulator">
+    <meta property="og:description" content="Lint, build, then a smoke test that actually launches a Formula Student simulator and checks it finishes a run.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://matthewbairstow.dev/usim-pipeline.html">
+    <meta property="og:image" content="https://matthewbairstow.dev/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preload" href="/fonts/source-serif-4-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap">
+            <a class="name" href="/">Matthew Bairstow</a>
+            <nav class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="/">About</a></li>
+                    <li><a href="/work.html" aria-current="true">Work</a></li>
+                    <li><a href="/experience.html">Experience</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="wrap">
+        <p class="kicker"><a href="/work.html">Work</a> &middot; USiM &middot; Oct 2026</p>
+        <h1>A CI pipeline for the team's simulator</h1>
+        <p class="lede">USiM is the simulator the team uses to test driverless code without the car. Its pipeline only rebuilt a Docker image. Nothing checked that a change still built, let alone that the simulator still ran. I wrote a pipeline that does both, and publishes the docs while it's at it.</p>
+
+        <dl class="skills spec">
+            <div><dt>My part</dt><dd>Designed and wrote the whole pipeline, plus the MkDocs site it publishes</dd></div>
+            <div><dt>Tools</dt><dd>GitLab CI, Docker, ROS 2 Humble, colcon, Ruff, pytest, MkDocs</dd></div>
+            <div><dt>Size</dt><dd>.gitlab-ci.yml from 14 lines to 153: 8 jobs in 4 stages</dd></div>
+            <div><dt>Status</dt><dd>On a branch (12-create-ci-pipeline-for-sim), not yet merged into main</dd></div>
+        </dl>
+
+        <section aria-labelledby="before">
+            <h2 id="before">What was there</h2>
+            <p>USiM is a fork of <a href="https://github.com/PacSim/pacsim">PacSim</a>, a closed-loop simulator for Formula Student driverless: vehicle dynamics, simulated sensors, and the competition rules that time laps and hand out penalties. Its CI file had one job. On a push to main, it told another repository to rebuild the USiM Docker image. A change that broke the build, or broke the simulator at runtime, would only be found after it reached main, or when someone pulled it and tried to run it.</p>
+        </section>
+
+        <figure class="fig" aria-labelledby="fig2-cap">
+            <div class="sheet scroll">
+                <svg class="dg" viewBox="0 0 760 206" role="img" aria-labelledby="fig2-title">
+                    <title id="fig2-title">Pipeline in four stages. Lint: Ruff Check and Ruff Format. Build: Colcon Build. Test: Smoke Run, which needs the build, plus Pytest when tests exist and Docs Check on merge requests. Deploy, on main only: GitLab Pages docs and a Docker image rebuild.</title>
+                    <defs>
+                        <marker id="p-ah-hot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="tip hot" d="M0 0L10 5L0 10z"/></marker>
+                    </defs>
+                    <text class="lbl" x="0" y="14">LINT</text>
+                    <text class="lbl" x="196" y="14">BUILD</text>
+                    <text class="lbl" x="392" y="14">TEST</text>
+                    <text class="lbl" x="588" y="14">DEPLOY, MAIN ONLY</text>
+
+                    <rect class="box" x="0" y="30" width="168" height="34"/><text x="12" y="52">Ruff Check</text>
+                    <rect class="box" x="0" y="76" width="168" height="34"/><text x="12" y="98">Ruff Format</text>
+
+                    <rect class="box" x="196" y="30" width="168" height="34"/><text x="208" y="52">Colcon Build</text>
+
+                    <rect class="box hot" x="392" y="30" width="168" height="34"/><text x="404" y="52">Smoke Run</text>
+                    <rect class="box ghost" x="392" y="76" width="168" height="34"/><text x="404" y="98">Pytest</text>
+                    <rect class="box ghost" x="392" y="122" width="168" height="34"/><text x="404" y="144">Docs Check</text>
+
+                    <rect class="box" x="588" y="30" width="168" height="34"/><text x="600" y="52">pages (docs)</text>
+                    <rect class="box" x="588" y="76" width="168" height="34"/><text x="600" y="98">rebuild-images</text>
+
+                    <path class="edge hot" d="M364 47L390 47" marker-end="url(#p-ah-hot)"/>
+                    <text class="lbl" x="392" y="176">dashed: runs only when it applies</text>
+                    <text class="lbl em" x="392" y="196">smoke run: launch, finish, check report</text>
+                    <text class="lbl" x="196" y="84">install/ passed on</text>
+                </svg>
+            </div>
+            <figcaption id="fig2-cap"><b>Fig. 2</b> The pipeline. Every job except the smoke run starts straight away (<code>needs: []</code>), so lint, build and the Python checks run side by side. Only the smoke run waits, because it needs the built simulator.</figcaption>
+        </figure>
+
+        <section aria-labelledby="smoke">
+            <h2 id="smoke">The smoke test</h2>
+            <p>Building isn't the same as working, so the most important job is the smoke run. It takes the build from the previous stage, launches the real simulator on the acceleration event with no driver attached, and checks three things: the simulator exits on its own, its log says the mission completed, and it wrote a result report that has a status in it.</p>
+            <p>With no driver, the car never crosses the line, so the run would sit there for ten minutes until the simulator's own timeout. The job copies the config with that timeout cut to five seconds, and wraps the launch in a two-minute limit in case anything hangs:</p>
+<pre><code>sed 's/start: 600/start: 5/' config/mainConfig.yaml &gt; "$SMOKE_DIR/mainConfig.yaml"
+
+timeout 120 ros2 launch pacsim substitutions.launch.py \
+    mission:=acceleration track:=acceleration.yaml \
+    main_config_path:="$SMOKE_DIR/mainConfig.yaml" \
+    report_file_dir:="$SMOKE_DIR" 2&gt;&amp;1 | tee "$SMOKE_DIR/launch.log"
+
+grep -q "Mission completed, exiting sim" "$SMOKE_DIR/launch.log"</code></pre>
+            <p>The log and report are kept as job artifacts for a week, so when it fails you can see why without re-running anything.</p>
+        </section>
+
+        <section aria-labelledby="rest">
+            <h2 id="rest">The rest of it</h2>
+            <ul class="plain">
+                <li><b>Lint.</b> Ruff checks and formatting for the Python tools. The check also writes a GitLab code-quality report, so problems show up inline on the merge request.</li>
+                <li><b>Build.</b> <code>colcon build</code> inside the team's ROS 2 Humble base image (<code>usm-humble-base</code>), so CI builds against the same ROS setup as the team's containers.</li>
+                <li><b>Pytest.</b> Runs with coverage, but only if a <code>tests/</code> folder exists, so the pipeline is ready for tests without failing before there are any.</li>
+                <li><b>Docs.</b> I set up MkDocs for the existing guides. Merge requests get a strict build, so a broken link or missing page fails the check. Main publishes the site to GitLab Pages.</li>
+                <li><b>One pipeline per change.</b> Workflow rules stop GitLab running a branch pipeline and a merge request pipeline for the same push.</li>
+                <li><b>Docker.</b> The original image rebuild is kept, moved to the deploy stage and written with current <code>rules:</code> syntax.</li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="status">
+            <h2 id="status">Status</h2>
+            <p>The pipeline is on its own branch and hasn't been merged into main yet. The repository is private to the team; if you'd like to see the full <code>.gitlab-ci.yml</code>, <a href="/contact.html">ask me</a>.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap meta">
+            <span>&copy; 2026 Matthew Bairstow</span>
+            <span><a href="mailto:general@matthewbairstow.dev">general@matthewbairstow.dev</a> &middot; <a href="https://github.com/Matthew-Bairstow">GitHub</a> &middot; <a href="https://www.linkedin.com/in/matthewbairstow/">LinkedIn</a></span>
+        </div>
+    </footer>
+</body>
+</html>

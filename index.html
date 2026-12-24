@@ -4,18 +4,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Matthew Bairstow</title>
-    <meta name="description" content="Matthew Bairstow, Computer Science student at the University of Strathclyde working on driverless software for University of Strathclyde Motorsport.">
+    <meta name="description" content="Matthew Bairstow writes driverless software for University of Strathclyde Motorsport's Formula Student car, and for the simulator the team tests it in.">
+    <link rel="canonical" href="https://matthewbairstow.dev/">
     <meta property="og:title" content="Matthew Bairstow">
-    <meta property="og:description" content="Computer Science student at Strathclyde. Driverless software, C++, Python, ROS.">
+    <meta property="og:description" content="Driverless software for a Formula Student car, and the simulator it is tested in. MEng Computer Science at Strathclyde.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://matthewbairstow.dev/">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,300..700&display=swap">
-    <link rel="stylesheet" href="style.css">
+    <meta property="og:image" content="https://matthewbairstow.dev/og.png">
+    <meta property="og:image:alt" content="Matthew Bairstow, with a drawing of a Formula Student track in blue and yellow cones.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preload" href="/fonts/source-serif-4-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Matthew Bairstow",
+        "url": "https://matthewbairstow.dev/",
+        "email": "mailto:general@matthewbairstow.dev",
+        "jobTitle": "Driverless System Engineer",
+        "affiliation": { "@type": "Organization", "name": "University of Strathclyde Motorsport" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Strathclyde" },
+        "knowsAbout": ["Autonomous vehicles", "ROS 2", "C++", "Python", "Continuous integration", "Cyber security"],
+        "sameAs": ["https://github.com/Matthew-Bairstow", "https://www.linkedin.com/in/matthewbairstow/"]
+    }
+    </script>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -26,19 +42,81 @@
             <nav class="site-nav" aria-label="Main">
                 <ul>
                     <li><a href="/" aria-current="page">About</a></li>
-                    <li><a href="experience.html">Experience</a></li>
-                    <li><a href="projects.html">Projects</a></li>
-                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="/work.html">Work</a></li>
+                    <li><a href="/experience.html">Experience</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
     <main id="main" class="wrap">
+        <p class="kicker">MEng Computer Science, University of Strathclyde &middot; Driverless software, USM</p>
         <h1>Matthew Bairstow</h1>
-        <p class="lede">I'm studying for an MEng in Computer Science at the University of Strathclyde, and I write software for the driverless system at University of Strathclyde Motorsport.</p>
-        <p>Before university I did an HNC in Cyber Security at New College Lanarkshire, so I came into the degree already writing Python and thinking about how systems fail. At USM I work in C++ and Python on ROS, with the car's CAN bus underneath. Outside of code I've been a volunteer leader with the Scouts since 2022, and I work part-time at Tesco.</p>
-        <p><a href="experience.html">Full experience and education</a> &middot; <a href="projects.html">Projects</a> &middot; <a href="mailto:general@matthewbairstow.dev">general@matthewbairstow.dev</a></p>
+        <p class="lede">I write software for a Formula Student car that drives itself, and for the simulator we test it in.</p>
+        <p>I'm a Driverless System Engineer at University of Strathclyde Motorsport, working in C++ and Python on ROS 2. Lately that has meant fixing how the car keeps track of where it is, and building a pipeline that checks the team's simulator on every change.</p>
+
+        <figure class="fig" aria-labelledby="fig1-cap">
+            <div class="sheet">
+<!-- drawing:fse24 -->
+<svg class="track trace" viewBox="-41.9 -10.3 91.3 49.4" role="img" aria-labelledby="fse24-title" data-source="FSE24" data-cones="192" data-length="227">
+<title id="fse24-title">Map of the FSE24 Formula Student driverless track: 97 blue cones on the left edge, 95 yellow on the right, with the centre line drawn between them.</title>
+<path class="line" pathLength="1" d="M1.14 -0.02C1.83 -0.19 3.18 -0.54 4.20 -0.84C5.21 -1.13 6.22 -1.51 7.25 -1.81C8.28 -2.11 9.33 -2.36 10.36 -2.64C11.39 -2.91 12.46 -3.24 13.42 -3.47C14.39 -3.71 15.22 -3.92 16.15 -4.04C17.08 -4.15 18.10 -4.26 18.99 -4.17C19.88 -4.09 20.82 -4.04 21.50 -3.50C22.17 -2.96 22.54 -1.74 23.02 -0.92C23.50 -0.11 23.81 0.66 24.36 1.42C24.91 2.17 25.49 3.13 26.33 3.62C27.17 4.12 28.43 4.35 29.40 4.37C30.36 4.40 31.23 4.01 32.13 3.78C33.03 3.56 33.92 3.00 34.78 3.02C35.64 3.03 36.68 3.34 37.30 3.87C37.92 4.41 38.20 5.24 38.50 6.24C38.80 7.24 38.85 8.85 39.09 9.86C39.32 10.86 39.41 11.42 39.91 12.27C40.41 13.13 41.48 14.13 42.06 15.01C42.64 15.89 43.15 16.65 43.38 17.54C43.61 18.43 43.56 19.35 43.45 20.34C43.33 21.33 42.95 22.44 42.70 23.48C42.46 24.52 42.20 25.58 41.97 26.57C41.73 27.55 41.67 28.52 41.30 29.37C40.94 30.22 40.47 31.09 39.79 31.66C39.12 32.23 38.13 32.73 37.25 32.78C36.38 32.83 35.20 32.50 34.52 31.97C33.84 31.43 33.48 30.57 33.18 29.59C32.87 28.62 32.71 27.33 32.70 26.11C32.69 24.90 33.13 23.50 33.13 22.30C33.14 21.09 33.00 19.86 32.74 18.88C32.48 17.89 32.40 17.34 31.58 16.40C30.75 15.47 28.83 13.77 27.78 13.27C26.72 12.76 26.11 13.09 25.23 13.37C24.36 13.65 23.35 14.32 22.54 14.96C21.74 15.61 21.04 16.46 20.40 17.24C19.76 18.02 19.13 18.75 18.69 19.66C18.25 20.57 18.06 21.68 17.75 22.71C17.43 23.73 17.27 24.97 16.80 25.82C16.32 26.67 15.74 27.34 14.90 27.78C14.06 28.22 12.70 28.25 11.74 28.46C10.78 28.67 10.05 28.75 9.16 29.02C8.26 29.29 7.32 29.62 6.35 30.06C5.39 30.50 4.27 31.22 3.37 31.65C2.47 32.09 1.93 32.45 0.96 32.68C-0.01 32.92 -1.42 33.07 -2.44 33.07C-3.45 33.06 -4.22 32.82 -5.12 32.64C-6.01 32.45 -6.88 32.20 -7.81 31.97C-8.74 31.73 -9.82 31.57 -10.70 31.24C-11.59 30.91 -12.56 30.67 -13.13 29.97C-13.71 29.28 -13.60 28.15 -14.16 27.07C-14.71 26.00 -15.51 24.23 -16.45 23.53C-17.38 22.84 -18.81 23.07 -19.78 22.89C-20.74 22.72 -21.43 22.77 -22.26 22.46C-23.08 22.16 -23.96 21.64 -24.71 21.09C-25.47 20.53 -26.12 19.87 -26.78 19.13C-27.44 18.39 -28.04 17.52 -28.67 16.65C-29.30 15.78 -30.01 14.73 -30.57 13.90C-31.13 13.08 -31.50 12.49 -32.00 11.68C-32.49 10.87 -33.03 9.93 -33.54 9.04C-34.04 8.14 -34.63 7.23 -35.02 6.33C-35.41 5.43 -35.87 4.51 -35.87 3.63C-35.87 2.74 -35.66 1.60 -35.03 1.00C-34.41 0.41 -33.17 0.22 -32.14 0.05C-31.10 -0.12 -29.88 -0.13 -28.83 -0.01C-27.78 0.10 -26.74 0.45 -25.85 0.75C-24.96 1.06 -24.54 1.40 -23.48 1.81C-22.43 2.22 -20.82 2.97 -19.51 3.24C-18.19 3.51 -16.66 3.49 -15.60 3.42C-14.55 3.35 -13.99 3.30 -13.15 2.84C-12.31 2.37 -11.30 1.31 -10.56 0.65C-9.82 -0.01 -9.47 -0.75 -8.69 -1.14C-7.92 -1.54 -6.82 -1.86 -5.89 -1.70C-4.95 -1.54 -4.07 -0.49 -3.08 -0.17C-2.09 0.14 -0.65 0.15 0.06 0.18C0.76 0.21 0.45 0.15 1.14 -0.02Z"/>
+<g><circle class="cone-b" cx="0.76" cy="-2.03" r="0.42"/><circle class="cone-b" cx="3.67" cy="-2.90" r="0.42"/><circle class="cone-b" cx="5.82" cy="-3.63" r="0.42"/><circle class="cone-b" cx="7.81" cy="-4.38" r="0.42"/><circle class="cone-b" cx="11.88" cy="-5.62" r="0.42"/><circle class="cone-b" cx="15.72" cy="-6.28" r="0.42"/><circle class="cone-b" cx="18.34" cy="-6.20" r="0.42"/><circle class="cone-b" cx="20.98" cy="-6.02" r="0.42"/><circle class="cone-b" cx="23.76" cy="-5.21" r="0.42"/><circle class="cone-b" cx="24.91" cy="-3.65" r="0.42"/><circle class="cone-b" cx="25.38" cy="-1.76" r="0.42"/><circle class="cone-b" cx="26.20" cy="-0.12" r="0.42"/><circle class="cone-b" cx="27.54" cy="1.63" r="0.42"/><circle class="cone-b" cx="29.03" cy="2.27" r="0.42"/><circle class="cone-b" cx="30.58" cy="2.21" r="0.42"/><circle class="cone-b" cx="32.48" cy="1.63" r="0.42"/><circle class="cone-b" cx="34.88" cy="0.79" r="0.42"/><circle class="cone-b" cx="36.91" cy="0.62" r="0.42"/><circle class="cone-b" cx="38.65" cy="1.97" r="0.42"/><circle class="cone-b" cx="39.59" cy="3.62" r="0.42"/><circle class="cone-b" cx="40.18" cy="5.29" r="0.42"/><circle class="cone-b" cx="40.58" cy="7.27" r="0.42"/><circle class="cone-b" cx="40.93" cy="9.37" r="0.42"/><circle class="cone-b" cx="41.42" cy="11.38" r="0.42"/><circle class="cone-b" cx="42.82" cy="13.10" r="0.42"/><circle class="cone-b" cx="44.50" cy="14.47" r="0.42"/><circle class="cone-b" cx="45.22" cy="16.76" r="0.42"/><circle class="cone-b" cx="45.33" cy="19.44" r="0.42"/><circle class="cone-b" cx="44.58" cy="23.10" r="0.42"/><circle class="cone-b" cx="43.81" cy="25.82" r="0.42"/><circle class="cone-b" cx="43.35" cy="28.90" r="0.42"/><circle class="cone-b" cx="42.13" cy="31.97" r="0.42"/><circle class="cone-b" cx="39.20" cy="34.31" r="0.42"/><circle class="cone-b" cx="36.71" cy="34.71" r="0.42"/><circle class="cone-b" cx="34.83" cy="34.72" r="0.42"/><circle class="cone-b" cx="32.90" cy="33.76" r="0.42"/><circle class="cone-b" cx="31.60" cy="31.71" r="0.42"/><circle class="cone-b" cx="30.81" cy="29.75" r="0.42"/><circle class="cone-b" cx="30.55" cy="26.33" r="0.42"/><circle class="cone-b" cx="31.04" cy="23.49" r="0.42"/><circle class="cone-b" cx="31.28" cy="21.08" r="0.42"/><circle class="cone-b" cx="30.84" cy="19.49" r="0.42"/><circle class="cone-b" cx="29.67" cy="17.39" r="0.42"/><circle class="cone-b" cx="28.87" cy="16.27" r="0.42"/><circle class="cone-b" cx="27.00" cy="14.93" r="0.42"/><circle class="cone-b" cx="24.97" cy="15.14" r="0.42"/><circle class="cone-b" cx="22.92" cy="17.15" r="0.42"/><circle class="cone-b" cx="21.34" cy="19.14" r="0.42"/><circle class="cone-b" cx="20.25" cy="21.74" r="0.42"/><circle class="cone-b" cx="19.72" cy="24.08" r="0.42"/><circle class="cone-b" cx="18.93" cy="26.95" r="0.42"/><circle class="cone-b" cx="17.74" cy="28.76" r="0.42"/><circle class="cone-b" cx="14.86" cy="30.02" r="0.42"/><circle class="cone-b" cx="12.08" cy="30.53" r="0.42"/><circle class="cone-b" cx="9.05" cy="31.36" r="0.42"/><circle class="cone-b" cx="6.15" cy="32.49" r="0.42"/><circle class="cone-b" cx="3.30" cy="33.75" r="0.42"/><circle class="cone-b" cx="0.63" cy="34.80" r="0.42"/><circle class="cone-b" cx="-1.52" cy="35.11" r="0.42"/><circle class="cone-b" cx="-3.98" cy="34.99" r="0.42"/><circle class="cone-b" cx="-6.49" cy="34.49" r="0.42"/><circle class="cone-b" cx="-9.20" cy="33.78" r="0.42"/><circle class="cone-b" cx="-11.20" cy="33.24" r="0.42"/><circle class="cone-b" cx="-13.99" cy="32.58" r="0.42"/><circle class="cone-b" cx="-15.53" cy="31.10" r="0.42"/><circle class="cone-b" cx="-16.43" cy="28.48" r="0.42"/><circle class="cone-b" cx="-16.35" cy="26.34" r="0.42"/><circle class="cone-b" cx="-17.77" cy="25.17" r="0.42"/><circle class="cone-b" cx="-20.89" cy="24.52" r="0.42"/><circle class="cone-b" cx="-23.98" cy="23.94" r="0.42"/><circle class="cone-b" cx="-26.66" cy="21.81" r="0.42"/><circle class="cone-b" cx="-29.53" cy="18.67" r="0.42"/><circle class="cone-b" cx="-31.42" cy="15.77" r="0.42"/><circle class="cone-b" cx="-32.90" cy="13.26" r="0.42"/><circle class="cone-b" cx="-34.40" cy="11.06" r="0.42"/><circle class="cone-b" cx="-35.52" cy="8.83" r="0.42"/><circle class="cone-b" cx="-37.19" cy="5.98" r="0.42"/><circle class="cone-b" cx="-37.94" cy="3.30" r="0.42"/><circle class="cone-b" cx="-37.83" cy="0.45" r="0.42"/><circle class="cone-b" cx="-35.99" cy="-1.41" r="0.42"/><circle class="cone-b" cx="-33.45" cy="-1.93" r="0.42"/><circle class="cone-b" cx="-31.03" cy="-2.12" r="0.42"/><circle class="cone-b" cx="-28.51" cy="-2.16" r="0.42"/><circle class="cone-b" cx="-26.24" cy="-1.59" r="0.42"/><circle class="cone-b" cx="-23.96" cy="-0.70" r="0.42"/><circle class="cone-b" cx="-21.54" cy="0.46" r="0.42"/><circle class="cone-b" cx="-19.35" cy="0.94" r="0.42"/><circle class="cone-b" cx="-16.98" cy="1.03" r="0.42"/><circle class="cone-b" cx="-14.65" cy="0.96" r="0.42"/><circle class="cone-b" cx="-12.84" cy="-0.71" r="0.42"/><circle class="cone-b" cx="-11.58" cy="-1.99" r="0.42"/><circle class="cone-b" cx="-9.57" cy="-3.52" r="0.42"/><circle class="cone-b" cx="-7.42" cy="-4.40" r="0.42"/><circle class="cone-b" cx="-5.57" cy="-4.13" r="0.42"/><circle class="cone-b" cx="-3.94" cy="-3.58" r="0.42"/><circle class="cone-b" cx="-2.82" cy="-2.43" r="0.42"/><circle class="cone-b" cx="-1.41" cy="-1.64" r="0.42"/></g>
+<g><circle class="cone-y" cx="2.42" cy="1.82" r="0.42"/><circle class="cone-y" cx="5.26" cy="1.09" r="0.42"/><circle class="cone-y" cx="7.43" cy="0.43" r="0.42"/><circle class="cone-y" cx="9.84" cy="-0.04" r="0.42"/><circle class="cone-y" cx="11.70" cy="-0.45" r="0.42"/><circle class="cone-y" cx="13.57" cy="-1.05" r="0.42"/><circle class="cone-y" cx="16.31" cy="-1.74" r="0.42"/><circle class="cone-y" cx="18.76" cy="-2.21" r="0.42"/><circle class="cone-y" cx="20.16" cy="-1.52" r="0.42"/><circle class="cone-y" cx="20.88" cy="0.52" r="0.42"/><circle class="cone-y" cx="22.33" cy="2.73" r="0.42"/><circle class="cone-y" cx="24.36" cy="5.16" r="0.42"/><circle class="cone-y" cx="26.33" cy="6.34" r="0.42"/><circle class="cone-y" cx="28.55" cy="6.70" r="0.42"/><circle class="cone-y" cx="30.87" cy="6.29" r="0.42"/><circle class="cone-y" cx="32.74" cy="5.64" r="0.42"/><circle class="cone-y" cx="34.68" cy="5.25" r="0.42"/><circle class="cone-y" cx="35.95" cy="5.78" r="0.42"/><circle class="cone-y" cx="36.82" cy="7.19" r="0.42"/><circle class="cone-y" cx="37.00" cy="9.46" r="0.42"/><circle class="cone-y" cx="37.34" cy="10.76" r="0.42"/><circle class="cone-y" cx="37.84" cy="12.22" r="0.42"/><circle class="cone-y" cx="39.37" cy="14.81" r="0.42"/><circle class="cone-y" cx="40.77" cy="16.64" r="0.42"/><circle class="cone-y" cx="41.55" cy="18.33" r="0.42"/><circle class="cone-y" cx="41.75" cy="20.34" r="0.42"/><circle class="cone-y" cx="41.36" cy="22.08" r="0.42"/><circle class="cone-y" cx="40.56" cy="24.55" r="0.42"/><circle class="cone-y" cx="40.04" cy="27.70" r="0.42"/><circle class="cone-y" cx="39.26" cy="29.98" r="0.42"/><circle class="cone-y" cx="37.80" cy="30.85" r="0.42"/><circle class="cone-y" cx="36.14" cy="30.18" r="0.42"/><circle class="cone-y" cx="35.10" cy="28.37" r="0.42"/><circle class="cone-y" cx="34.83" cy="25.70" r="0.42"/><circle class="cone-y" cx="35.10" cy="22.84" r="0.42"/><circle class="cone-y" cx="35.11" cy="20.84" r="0.42"/><circle class="cone-y" cx="34.86" cy="18.95" r="0.42"/><circle class="cone-y" cx="34.10" cy="16.60" r="0.42"/><circle class="cone-y" cx="33.22" cy="14.91" r="0.42"/><circle class="cone-y" cx="32.31" cy="13.42" r="0.42"/><circle class="cone-y" cx="30.85" cy="11.57" r="0.42"/><circle class="cone-y" cx="28.60" cy="10.87" r="0.42"/><circle class="cone-y" cx="25.93" cy="11.05" r="0.42"/><circle class="cone-y" cx="23.08" cy="12.34" r="0.42"/><circle class="cone-y" cx="20.52" cy="14.11" r="0.42"/><circle class="cone-y" cx="18.82" cy="16.14" r="0.42"/><circle class="cone-y" cx="17.12" cy="17.87" r="0.42"/><circle class="cone-y" cx="15.74" cy="20.06" r="0.42"/><circle class="cone-y" cx="15.45" cy="23.21" r="0.42"/><circle class="cone-y" cx="13.99" cy="25.96" r="0.42"/><circle class="cone-y" cx="11.40" cy="26.40" r="0.42"/><circle class="cone-y" cx="8.91" cy="26.67" r="0.42"/><circle class="cone-y" cx="7.35" cy="27.35" r="0.42"/><circle class="cone-y" cx="4.95" cy="28.24" r="0.42"/><circle class="cone-y" cx="3.20" cy="29.60" r="0.42"/><circle class="cone-y" cx="1.13" cy="30.68" r="0.42"/><circle class="cone-y" cx="-0.80" cy="31.29" r="0.42"/><circle class="cone-y" cx="-3.90" cy="30.80" r="0.42"/><circle class="cone-y" cx="-6.68" cy="30.07" r="0.42"/><circle class="cone-y" cx="-10.21" cy="29.23" r="0.42"/><circle class="cone-y" cx="-11.75" cy="27.89" r="0.42"/><circle class="cone-y" cx="-11.92" cy="26.71" r="0.42"/><circle class="cone-y" cx="-12.17" cy="24.76" r="0.42"/><circle class="cone-y" cx="-12.86" cy="22.90" r="0.42"/><circle class="cone-y" cx="-14.44" cy="21.69" r="0.42"/><circle class="cone-y" cx="-16.52" cy="21.12" r="0.42"/><circle class="cone-y" cx="-18.99" cy="21.08" r="0.42"/><circle class="cone-y" cx="-21.08" cy="21.00" r="0.42"/><circle class="cone-y" cx="-22.81" cy="20.27" r="0.42"/><circle class="cone-y" cx="-24.25" cy="19.22" r="0.42"/><circle class="cone-y" cx="-25.46" cy="18.02" r="0.42"/><circle class="cone-y" cx="-27.47" cy="15.16" r="0.42"/><circle class="cone-y" cx="-29.31" cy="12.77" r="0.42"/><circle class="cone-y" cx="-30.60" cy="10.84" r="0.42"/><circle class="cone-y" cx="-31.42" cy="9.21" r="0.42"/><circle class="cone-y" cx="-32.53" cy="7.48" r="0.42"/><circle class="cone-y" cx="-33.40" cy="5.73" r="0.42"/><circle class="cone-y" cx="-33.80" cy="3.95" r="0.42"/><circle class="cone-y" cx="-33.47" cy="2.80" r="0.42"/><circle class="cone-y" cx="-32.09" cy="2.12" r="0.42"/><circle class="cone-y" cx="-29.93" cy="2.02" r="0.42"/><circle class="cone-y" cx="-27.14" cy="2.43" r="0.42"/><circle class="cone-y" cx="-25.06" cy="3.26" r="0.42"/><circle class="cone-y" cx="-23.28" cy="4.42" r="0.42"/><circle class="cone-y" cx="-21.54" cy="5.41" r="0.42"/><circle class="cone-y" cx="-18.99" cy="5.58" r="0.42"/><circle class="cone-y" cx="-15.92" cy="5.89" r="0.42"/><circle class="cone-y" cx="-12.98" cy="5.64" r="0.42"/><circle class="cone-y" cx="-10.74" cy="5.15" r="0.42"/><circle class="cone-y" cx="-8.97" cy="3.16" r="0.42"/><circle class="cone-y" cx="-7.82" cy="1.24" r="0.42"/><circle class="cone-y" cx="-6.21" cy="0.72" r="0.42"/><circle class="cone-y" cx="-4.97" cy="1.21" r="0.42"/><circle class="cone-y" cx="-2.68" cy="2.38" r="0.42"/><circle class="cone-y" cx="-0.33" cy="2.34" r="0.42"/></g>
+<circle class="start" cx="1.14" cy="-0.02" r="0.8"/>
+</svg>
+<!-- /drawing -->
+            </div>
+            <dl class="titleblock">
+                <div><dt>Drawing</dt><dd>FSE24 track layout</dd></div>
+                <div><dt>Source</dt><dd>usim/tracks/FSE24.yaml</dd></div>
+                <div><dt>Cones</dt><dd>97 blue, 95 yellow</dd></div>
+                <div><dt>Centre line</dt><dd>&asymp; 227 m</dd></div>
+                <div><dt>Drawn by</dt><dd><a href="https://github.com/Matthew-Bairstow/matthewbairstow.dev/blob/main/tools/track-svg.mjs">track-svg.mjs</a></dd></div>
+            </dl>
+            <figcaption id="fig1-cap"><b>Fig. 1</b> The Formula Student East 2024 layout, drawn from the cone file in USiM, the simulator I work on. Blue cones mark the left edge of the track and yellow the right; the red line runs between them.</figcaption>
+        </figure>
+
+        <section aria-labelledby="selected">
+            <h2 id="selected">Selected work</h2>
+            <ul class="entries">
+                <li class="entry">
+                    <span class="meta">Nov 2025 &ndash; May 2026</span>
+                    <div>
+                        <h3><a href="/driverless-frames.html">Untangling the car's coordinate frames</a></h3>
+                        <p class="org">USM Driverless, state estimation</p>
+                        <p>Odometry and SLAM were both publishing transforms from the map frame, so the car had two competing answers to where it was. I rebuilt the chain to the standard ROS layout, map to odom to robot, in the C++ FastSLAM node and the Python localiser.</p>
+                        <p class="meta built">C++, Python, ROS 2, tf2 &middot; merged into main</p>
+                    </div>
+                </li>
+                <li class="entry">
+                    <span class="meta">Oct 2026</span>
+                    <div>
+                        <h3><a href="/usim-pipeline.html">A CI pipeline for the team's simulator</a></h3>
+                        <p class="org">USiM</p>
+                        <p>Lint, build, then a smoke test that launches the simulator and checks it finishes a run and writes a report. On main it also publishes the docs and rebuilds the team's Docker image.</p>
+                        <p class="meta built">GitLab CI, Docker, ROS 2, Ruff, MkDocs &middot; on a branch, in review</p>
+                    </div>
+                </li>
+                <li class="entry">
+                    <span class="meta">Apr &ndash; May 2026</span>
+                    <div>
+                        <h3><a href="/usim-docs.html">Getting new members driving in USiM</a></h3>
+                        <p class="org">USiM</p>
+                        <p>A rewritten README and a step-by-step getting-started guide with screenshots, from launch parameters to driving the car with a joystick in Foxglove.</p>
+                        <p class="meta built">Markdown, ROS 2 launch files, Foxglove &middot; merged into main</p>
+                    </div>
+                </li>
+            </ul>
+            <p class="meta more"><a href="/work.html">All work, including smaller projects</a></p>
+        </section>
+
+        <section aria-labelledby="about">
+            <h2 id="about">About</h2>
+            <p>Before university I did an HNC in Cyber Security at New College Lanarkshire, so I came into the degree already writing Python and thinking about how systems fail. That habit carries over to the car: most of what I've done at USM is making sure the software can be checked, run and trusted by the people who come after me.</p>
+            <p>Outside of code I've been a volunteer leader with the Scouts since 2022, and I work part-time at Tesco.</p>
+        </section>
 
         <section aria-labelledby="now">
             <h2 id="now">Right now</h2>
@@ -48,7 +126,7 @@
                     <div>
                         <h3>Driverless System Engineer</h3>
                         <p class="org">University of Strathclyde Motorsport</p>
-                        <p>Working on the driverless vehicle architecture, and helping with the team's marketing and sponsorship.</p>
+                        <p>Working on the driverless software and simulator, and helping with the team's marketing and sponsorship.</p>
                     </div>
                 </li>
                 <li class="entry">
@@ -70,15 +148,15 @@
                 </div>
                 <div>
                     <dt>Tools</dt>
-                    <dd>ROS, CAN, Git, Linux, JUnit</dd>
+                    <dd>ROS 2, tf2, CAN, Docker, GitLab CI, Git, Linux, JUnit</dd>
                 </div>
                 <div>
                     <dt>Areas</dt>
-                    <dd>Autonomous vehicle software, cyber security, object-oriented design, testing</dd>
+                    <dd>Autonomous vehicle software, state estimation, CI and testing, cyber security</dd>
                 </div>
                 <div>
                     <dt>Working with people</dt>
-                    <dd>Leading groups of young people at Scouts, planning activities, customer-facing work at Tesco</dd>
+                    <dd>Leading groups of young people at Scouts, writing docs for new team members, customer-facing work at Tesco</dd>
                 </div>
             </dl>
         </section>
@@ -87,7 +165,7 @@
     <footer class="site-footer">
         <div class="wrap meta">
             <span>&copy; 2026 Matthew Bairstow</span>
-            <span><a href="mailto:general@matthewbairstow.dev">general@matthewbairstow.dev</a> &middot; <a href="https://github.com/Matthew-Bairstow">GitHub</a></span>
+            <span><a href="mailto:general@matthewbairstow.dev">general@matthewbairstow.dev</a> &middot; <a href="https://github.com/Matthew-Bairstow">GitHub</a> &middot; <a href="https://www.linkedin.com/in/matthewbairstow/">LinkedIn</a></span>
         </div>
     </footer>
 </body>

@@ -1,13 +1,38 @@
 /* See DESIGN.md for the rules behind these values. */
 
+@font-face {
+    font-family: "Source Serif 4";
+    src: url("/fonts/source-serif-4-var.woff2") format("woff2");
+    font-weight: 300 700;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "IBM Plex Mono";
+    src: url("/fonts/plex-mono-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "IBM Plex Mono";
+    src: url("/fonts/plex-mono-500.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
 :root {
     --paper: #f5f2eb;
     --ink: #1c1b19;
+    --ink-strong: #1c1b19;
     --ink-2: #5a564e;
     --rule: #d6cfc0;
-    --ink-strong: #1c1b19;
     --accent: #9b2c1d;
     --link-line: rgba(155, 44, 29, 0.45);
+    --cone-b: #2459a8;
+    --cone-y: #c99a06;
+    --grid: rgba(150, 135, 105, 0.14);
 
     /* Light text on a dark page reads heavier, so dark mode drops these a step. */
     --w-text: 400;
@@ -16,6 +41,7 @@
     --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
     --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
     --measure: 44rem;
+    --frame: 64rem;
     color-scheme: light dark;
 }
 
@@ -23,11 +49,14 @@
     :root {
         --paper: #1c1c1a;
         --ink: #dcd9d2;
+        --ink-strong: #eeebe5;
         --ink-2: #9b978e;
         --rule: #3b3a36;
-        --ink-strong: #eeebe5;
         --accent: #d9957f;
         --link-line: rgba(217, 149, 127, 0.4);
+        --cone-b: #7ea3e0;
+        --cone-y: #dcb64a;
+        --grid: rgba(220, 217, 210, 0.05);
         --w-text: 360;
         --w-strong: 560;
     }
@@ -49,7 +78,7 @@ body {
 }
 
 .wrap {
-    max-width: var(--measure);
+    max-width: var(--frame);
     margin: 0 auto;
     padding: 0 1.25rem;
 }
@@ -100,7 +129,8 @@ a:hover { color: var(--ink); text-decoration-color: currentColor; }
 }
 .site-nav a { display: inline-block; padding: 0.4rem 0; color: var(--ink-2); text-decoration: none; }
 .site-nav a:hover { color: var(--ink); }
-.site-nav a[aria-current="page"] {
+.site-nav a[aria-current="page"],
+.site-nav a[aria-current="true"] {
     color: var(--ink);
     text-decoration: underline;
     text-decoration-color: var(--accent);
@@ -108,9 +138,19 @@ a:hover { color: var(--ink); text-decoration-color: currentColor; }
     text-underline-offset: 0.4em;
 }
 
-/* Page body */
+/* Page body. Text keeps to the measure; drawings may use the whole frame. */
 
-main.wrap { padding-top: 4rem; padding-bottom: 4rem; }
+main.wrap { padding-top: 4rem; padding-bottom: 4rem; counter-reset: section; }
+main.wrap > :not(.fig):not(section),
+section > :not(.fig):not(.entries):not(.skills):not(h2) { max-width: var(--measure); }
+.entries, .skills { max-width: calc(var(--measure) + 11.5rem); }
+
+.kicker {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--ink-2);
+    margin: 0 0 0.75rem;
+}
 
 h1 {
     color: var(--ink-strong);
@@ -128,10 +168,12 @@ h1 {
 }
 
 p { margin: 0 0 1rem; }
+ul.plain { margin: 0 0 1rem; padding-left: 1.1rem; }
+ul.plain li { margin-bottom: 0.35rem; }
 
 section { margin-top: 3.5rem; }
 
-/* Section label: small mono heading over a hairline */
+/* Section label: small numbered mono heading over a hairline */
 h2 {
     font-family: var(--mono);
     font-size: 0.85rem;
@@ -143,6 +185,12 @@ h2 {
     padding-top: 0.75rem;
     border-top: 1px solid var(--rule);
 }
+h2::before {
+    counter-increment: section;
+    content: counter(section, decimal-leading-zero) " / ";
+    content: counter(section, decimal-leading-zero) " / " / "";
+    color: var(--accent);
+}
 
 h3 {
     color: var(--ink-strong);
@@ -151,6 +199,8 @@ h3 {
     line-height: 1.3;
     margin: 0;
 }
+h3 a { color: inherit; text-decoration-color: var(--link-line); }
+h3 a:hover { color: var(--accent); }
 
 .meta {
     font-family: var(--mono);
@@ -158,13 +208,28 @@ h3 {
     color: var(--ink-2);
 }
 
+code {
+    font-family: var(--mono);
+    font-size: 0.875em;
+}
+pre {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    margin: 0 0 1.25rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--rule);
+    overflow-x: auto;
+}
+pre code { font-size: inherit; }
+
 /* CV rows: date on the left, content on the right */
 
 .entries { margin: 0; padding: 0; list-style: none; }
 
 .entry {
     display: grid;
-    grid-template-columns: 10rem 1fr;
+    grid-template-columns: 10rem minmax(0, 1fr);
     gap: 0 1.5rem;
     padding-bottom: 2rem;
 }
@@ -175,17 +240,92 @@ h3 {
 .entry p:last-child { margin-bottom: 0; }
 .entry .built { margin-top: 0.6rem; }
 
-/* Skills */
+/* Skills, and the spec list at the top of a case study */
 
 .skills { margin: 0; }
 .skills div {
     display: grid;
-    grid-template-columns: 10rem 1fr;
+    grid-template-columns: 10rem minmax(0, 1fr);
     gap: 0 1.5rem;
     padding: 0.5rem 0;
 }
 .skills dt { font-family: var(--mono); font-size: 0.8125rem; color: var(--ink-2); padding-top: 0.25rem; }
 .skills dd { margin: 0; }
+.spec { margin-top: 2rem; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; }
+
+/* Figures: a drawing frame, then a numbered caption */
+
+.fig { margin: 2.5rem 0; }
+.fig .sheet {
+    border: 1px solid var(--rule);
+    padding: clamp(0.75rem, 3vw, 2rem);
+    background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 1.5rem 1.5rem;
+    background-position: -1px -1px;
+}
+.fig svg { display: block; width: 100%; height: auto; }
+.fig figcaption {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--ink-2);
+    margin-top: 0.75rem;
+    max-width: var(--measure);
+}
+.fig figcaption b { font-weight: 500; color: var(--ink); }
+.fig.narrow { max-width: var(--measure); }
+.fig .sheet.scroll { overflow-x: auto; }
+.fig .sheet.scroll svg { min-width: 38rem; }
+.fig img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+
+/* Title block, like the corner of an engineering drawing */
+
+.titleblock {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    margin: 0;
+    border: 1px solid var(--rule);
+    border-top: 0;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+}
+.titleblock div { padding: 0.5rem 0.75rem; border-right: 1px solid var(--rule); }
+.titleblock div:last-child { border-right: 0; }
+.titleblock dt { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); }
+.titleblock dd { margin: 0.1rem 0 0; color: var(--ink); }
+
+/* Drawings */
+
+.track .line { fill: none; stroke: var(--accent); stroke-width: 0.32; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.track .cone-b { fill: var(--cone-b); }
+.track .cone-y { fill: var(--cone-y); }
+.track .start { fill: var(--ink-strong); }
+.track.quiet .cone-b, .track.quiet .cone-y { fill: var(--ink-2); opacity: 0.55; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .track.trace .line { animation: trace 2.6s cubic-bezier(0.45, 0, 0.2, 1) 0.3s both; }
+}
+@keyframes trace {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+}
+
+/* Diagrams (pipeline, frame tree, message diff). Sizes are in SVG units. */
+.dg text { font-family: var(--mono); font-size: 12px; fill: var(--ink); }
+.dg .lbl { fill: var(--ink-2); font-size: 11px; letter-spacing: 0.06em; }
+.dg .em { fill: var(--accent); }
+.dg .box { fill: var(--paper); stroke: var(--ink-2); stroke-width: 1; }
+.dg .box.hot { stroke: var(--accent); stroke-width: 1.5; }
+.dg .box.ghost { stroke-dasharray: 4 3; }
+.dg .edge { fill: none; stroke: var(--ink-2); stroke-width: 1.25; }
+.dg .edge.hot { stroke: var(--accent); stroke-width: 1.5; }
+.dg .edge.bad { stroke: var(--ink-2); stroke-dasharray: 4 3; }
+.dg .rule { stroke: var(--rule); stroke-width: 1; }
+.dg .tip { fill: var(--ink-2); }
+.dg .tip.hot { fill: var(--accent); }
+
+.more { margin-top: 2rem; }
 
 /* Contact */
 
@@ -213,6 +353,40 @@ h3 {
     h1 { font-size: 2.1rem; }
     .lede { font-size: 1.15rem; }
     main.wrap { padding-top: 2.5rem; }
-    .entry, .skills div { grid-template-columns: 1fr; }
+    .entry, .skills div { grid-template-columns: minmax(0, 1fr); }
     .entry > .meta { padding-top: 0; margin-bottom: 0.15rem; }
+    .titleblock { grid-template-columns: 1fr 1fr; }
+    .titleblock div { border-bottom: 1px solid var(--rule); }
+    .titleblock div:nth-child(2n) { border-right: 0; }
 }
+
+/* Print: black on white, no chrome. The Experience page prints as a CV. */
+
+@media print {
+    :root {
+        --paper: #fff; --ink: #000; --ink-strong: #000; --ink-2: #444; --rule: #bbb;
+        --accent: #000; --link-line: transparent; --grid: transparent;
+        --cone-b: #2459a8; --cone-y: #c99a06;
+        --w-text: 400; --w-strong: 600;
+    }
+    @page { size: A4; margin: 13mm 16mm; }
+    body { font-size: 10pt; line-height: 1.45; }
+    .site-header, .site-footer, .skip, .no-print { display: none; }
+    main.wrap { padding: 0; max-width: none; }
+    h1 { font-size: 22pt; margin-bottom: 4pt; }
+    .lede { font-size: 11.5pt; }
+    section { margin-top: 10pt; }
+    ul.plain li { margin-bottom: 1pt; }
+    .entry .built { margin-top: 3pt; }
+    h2 { margin-bottom: 6pt; font-size: 8pt; }
+    h3 { font-size: 11pt; }
+    .entry { padding-bottom: 7pt; grid-template-columns: 7.5rem minmax(0, 1fr); break-inside: avoid; }
+    .entry .org { margin-bottom: 2pt; }
+    .skills div { padding: 2pt 0; grid-template-columns: 7.5rem minmax(0, 1fr); }
+    .fig { break-inside: avoid; }
+    .track .line { animation: none; stroke-dashoffset: 0; }
+    a { color: inherit; text-decoration: none; }
+    main a[href^="http"]::after { content: " (" attr(href) ")"; font-family: var(--mono); font-size: 8pt; color: #444; }
+    .print-only { display: block !important; }
+}
+.print-only { display: none; }
