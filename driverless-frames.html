@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untangling the car's coordinate frames &middot; Matthew Bairstow</title>
+    <meta name="description" content="How Matthew Bairstow rebuilt the transform tree in USM's driverless car so odometry and SLAM stopped competing: map to odom to robot, in C++ and Python on ROS 2.">
+    <link rel="canonical" href="https://matthewbairstow.dev/driverless-frames.html">
+    <meta property="og:title" content="Untangling the car's coordinate frames">
+    <meta property="og:description" content="Rebuilding a Formula Student car's ROS 2 transform tree so odometry and SLAM each do the job they're good at.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://matthewbairstow.dev/driverless-frames.html">
+    <meta property="og:image" content="https://matthewbairstow.dev/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preload" href="/fonts/source-serif-4-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap">
+            <a class="name" href="/">Matthew Bairstow</a>
+            <nav class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="/">About</a></li>
+                    <li><a href="/work.html" aria-current="true">Work</a></li>
+                    <li><a href="/experience.html">Experience</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="wrap">
+        <p class="kicker"><a href="/work.html">Work</a> &middot; USM Driverless &middot; Nov 2025 and May 2026</p>
+        <h1>Untangling the car's coordinate frames</h1>
+        <p class="lede">The car works out where it is from two sources: wheel odometry, which is smooth but slowly drifts, and SLAM, which recognises cones it has already seen and corrects that drift. Our software had the two fighting over the same frame. I rebuilt it so each does the job it's good at.</p>
+
+        <dl class="skills spec">
+            <div><dt>My part</dt><dd>Wrote the change and the follow-up fix</dd></div>
+            <div><dt>Code</dt><dd>C++ (FastSLAM node), Python (localiser and odometry nodes)</dd></div>
+            <div><dt>Tools</dt><dd>ROS 2, tf2, quaternions</dd></div>
+            <div><dt>Size</dt><dd>4 files, +121 / &minus;42 lines, then a smaller follow-up</dd></div>
+            <div><dt>Status</dt><dd>Merged into main. The same structure runs on the car today.</dd></div>
+        </dl>
+
+        <section aria-labelledby="problem">
+            <h2 id="problem">The problem</h2>
+            <p>In ROS, every coordinate frame has exactly one parent, and the frames form a tree. Almost every ROS tool expects the same chain, set out in <a href="https://www.ros.org/reps/rep-0105.html">REP 105</a>: <code>map</code> to <code>odom</code> to the robot. Odometry owns <code>odom &rarr; robot</code>, which moves smoothly but drifts. Localisation owns <code>map &rarr; odom</code>, which jumps now and then to cancel the drift out.</p>
+            <p>Our stack didn't do that. The odometry node published <code>map &rarr; odom</code> and the SLAM node published <code>map &rarr; robot</code>. Both hung straight off <code>map</code>, so <code>odom</code> and <code>robot</code> were siblings with nothing joining them. Odometry's idea of where the car was and SLAM's idea of where the car was sat side by side in the tree, and nothing combined them.</p>
+        </section>
+
+        <figure class="fig" aria-labelledby="fig2-cap">
+            <div class="sheet scroll">
+                <svg class="dg" viewBox="0 0 680 260" role="img" aria-labelledby="fig2-title">
+                    <title id="fig2-title">Before: map is the parent of both odom (published by simple_odom) and robot (published by FastSLAM), with no link between odom and robot. After: a single chain, map to odom published by FastSLAM, then odom to robot published by simple_odom.</title>
+                    <defs>
+                        <marker id="f-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="tip" d="M0 0L10 5L0 10z"/></marker>
+                        <marker id="f-ah-hot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="tip hot" d="M0 0L10 5L0 10z"/></marker>
+                    </defs>
+                    <text class="lbl" x="0" y="14">BEFORE</text>
+                    <rect class="box" x="120" y="36" width="90" height="32"/><text x="165" y="57" text-anchor="middle">map</text>
+                    <rect class="box" x="10" y="176" width="90" height="32"/><text x="55" y="197" text-anchor="middle">odom</text>
+                    <rect class="box" x="230" y="176" width="90" height="32"/><text x="275" y="197" text-anchor="middle">robot</text>
+                    <path class="edge" d="M150 68L66 174" marker-end="url(#f-ah)"/>
+                    <path class="edge" d="M180 68L264 174" marker-end="url(#f-ah)"/>
+                    <text class="lbl" x="98" y="128" text-anchor="end">simple_odom</text>
+                    <text class="lbl" x="232" y="128">FastSLAM</text>
+                    <path class="edge bad" d="M102 192L228 192"/>
+                    <text class="lbl em" x="165" y="234" text-anchor="middle">nothing joins them</text>
+
+                    <line class="rule" x1="360" y1="0" x2="360" y2="260"/>
+
+                    <text class="lbl" x="390" y="14">AFTER</text>
+                    <rect class="box" x="470" y="36" width="90" height="32"/><text x="515" y="57" text-anchor="middle">map</text>
+                    <rect class="box hot" x="470" y="116" width="90" height="32"/><text x="515" y="137" text-anchor="middle">odom</text>
+                    <rect class="box" x="470" y="196" width="90" height="32"/><text x="515" y="217" text-anchor="middle">robot</text>
+                    <path class="edge hot" d="M515 68L515 114" marker-end="url(#f-ah-hot)"/>
+                    <path class="edge" d="M515 148L515 194" marker-end="url(#f-ah)"/>
+                    <text class="lbl em" x="572" y="88">FastSLAM</text>
+                    <text class="lbl" x="572" y="102">corrects drift</text>
+                    <text class="lbl" x="572" y="168">simple_odom</text>
+                    <text class="lbl" x="572" y="182">smooth, drifts</text>
+                </svg>
+            </div>
+            <figcaption id="fig2-cap"><b>Fig. 2</b> The transform tree before and after. Arrows point from parent to child, labelled with the node that publishes them.</figcaption>
+        </figure>
+
+        <section aria-labelledby="change">
+            <h2 id="change">What I changed</h2>
+            <p>First, both odometry nodes (one C++, one Python) now publish <code>odom &rarr; robot</code>, as the convention expects.</p>
+            <p>That means SLAM can't publish its estimate of the car directly any more, because <code>robot</code> already has a parent. Instead it publishes the correction: the transform from <code>map</code> to <code>odom</code> that makes the chain end up where SLAM thinks the car is. It reads odometry's current <code>odom &rarr; robot</code> from the transform buffer, inverts it, and composes it with its own estimate:</p>
+<pre><code>// map-&gt;odom = map-&gt;robot * (odom-&gt;robot)^-1
+tf2::Transform map_odom = map_robot * odom_robot_tf2.inverse();
+
+t.header.frame_id = "map";
+t.child_frame_id  = "odom";
+t.transform = tf2::toMsg(map_odom);</code></pre>
+            <p>The Python localiser does the same thing, with the quaternion multiplication, conjugate and vector rotation written out by hand.</p>
+            <p>Second, FastSLAM reads how far the car has moved between updates from odometry. It used to get this by watching the <code>odom</code> frame move against <code>map</code>, then flipping the sign of every value to compensate. With the new tree, I changed it to ask tf2 for the robot frame at the last update relative to the robot frame now, measured in <code>odom</code>. That gives the movement directly, with no sign flips.</p>
+        </section>
+
+        <section aria-labelledby="followup">
+            <h2 id="followup">Follow-up, May 2026</h2>
+            <ul class="plain">
+                <li>SLAM was publishing the map and pose from <code>particles[0]</code>, which is just whichever particle happens to be first in the array. It now picks the particle with the highest weight, the one the filter actually believes most.</li>
+                <li><code>map &rarr; odom</code> was stamped with the current clock time. It's now stamped with the time of the odometry reading it was built from, so the two halves of the chain line up in time.</li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="result">
+            <h2 id="result">Where it ended up</h2>
+            <p>This is still how the car keeps track of itself. In today's code SLAM publishes <code>map &rarr; odom</code> from its best particle, and odometry publishes <code>odom &rarr; base_link</code>. The team has since renamed the robot frame and made the frame names configurable, which is exactly what should happen to code once other people own it.</p>
+            <p>The repository is private to the team. If you'd like to go through the change itself, <a href="/contact.html">get in touch</a>.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap meta">
+            <span>&copy; 2026 Matthew Bairstow</span>
+            <span><a href="mailto:general@matthewbairstow.dev">general@matthewbairstow.dev</a> &middot; <a href="https://github.com/Matthew-Bairstow">GitHub</a> &middot; <a href="https://www.linkedin.com/in/matthewbairstow/">LinkedIn</a></span>
+        </div>
+    </footer>
+</body>
+</html>

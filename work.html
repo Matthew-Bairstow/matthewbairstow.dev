@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work &middot; Matthew Bairstow</title>
+    <meta name="description" content="Matthew Bairstow's work: driverless software and simulator tooling for University of Strathclyde Motorsport, plus smaller projects in Java, Bash and the web.">
+    <link rel="canonical" href="https://matthewbairstow.dev/work.html">
+    <meta property="og:title" content="Work &middot; Matthew Bairstow">
+    <meta property="og:description" content="Driverless software and simulator tooling for a Formula Student team, plus smaller projects.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://matthewbairstow.dev/work.html">
+    <meta property="og:image" content="https://matthewbairstow.dev/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preload" href="/fonts/source-serif-4-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap">
+            <a class="name" href="/">Matthew Bairstow</a>
+            <nav class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="/">About</a></li>
+                    <li><a href="/work.html" aria-current="page">Work</a></li>
+                    <li><a href="/experience.html">Experience</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="wrap">
+        <h1>Work</h1>
+        <p class="lede">Most of what I build is for University of Strathclyde Motorsport's driverless car and the simulator we test it in. Each of those has a write-up of the problem, what I did and where it ended up.</p>
+
+        <section aria-labelledby="motorsport">
+            <h2 id="motorsport">Motorsport</h2>
+            <ul class="entries">
+                <li class="entry">
+                    <span class="meta">Oct 2026</span>
+                    <div>
+                        <h3><a href="/usim-pipeline.html">A CI pipeline for the team's simulator</a></h3>
+                        <p class="org">USiM</p>
+                        <p>Lint, build, then a smoke test that launches the simulator with no driver and checks it finishes, exits and writes a report. On main it publishes the docs and rebuilds the team's Docker image.</p>
+                        <p class="meta built">GitLab CI, Docker, ROS 2, Ruff, pytest, MkDocs &middot; on a branch, in review</p>
+                    </div>
+                </li>
+                <li class="entry">
+                    <span class="meta">Apr 2026</span>
+                    <div>
+                        <h3><a href="/usim-docs.html">Getting new members driving in USiM</a></h3>
+                        <p class="org">USiM</p>
+                        <p>A rewritten README and a getting-started guide with screenshots, from launch parameters to driving the simulated car with a joystick in Foxglove.</p>
+                        <p class="meta built">Markdown, ROS 2 launch files, Foxglove &middot; merged into main</p>
+                    </div>
+                </li>
+                <li class="entry">
+                    <span class="meta">Nov 2025 &ndash; May 2026</span>
+                    <div>
+                        <h3><a href="/driverless-frames.html">Untangling the car's coordinate frames</a></h3>
+                        <p class="org">USM Driverless, state estimation</p>
+                        <p>Rebuilt the car's transform tree to the standard map to odom to robot chain, so odometry and SLAM stopped competing to place the car. In the C++ FastSLAM node and the Python localiser.</p>
+                        <p class="meta built">C++, Python, ROS 2, tf2 &middot; merged into main</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="smaller">
+            <h2 id="smaller">Smaller projects</h2>
+            <ul class="entries">
+                <li class="entry">
+                    <span class="meta">Web</span>
+                    <div>
+                        <h3>This website</h3>
+                        <p>Hand-written HTML and CSS with no framework and no JavaScript. The track drawing on the front page is generated from a real USiM track file by a small Node script I wrote, and every page follows a short <a href="https://github.com/Matthew-Bairstow/matthewbairstow.dev/blob/main/DESIGN.md">design rules file</a>.</p>
+                        <p class="meta built">HTML, CSS, SVG, Node &middot; <a href="https://github.com/Matthew-Bairstow/matthewbairstow.dev">Source on GitHub</a></p>
+                    </div>
+                </li>
+                <li class="entry">
+                    <span class="meta">Java</span>
+                    <div>
+                        <h3>Word-guessing desktop game</h3>
+                        <p>A desktop version of the classic word-guessing game. I kept the game logic in its own set of classes, separate from the interface, so it could be tested on its own. Player input is validated before it reaches the game state, and the logic is covered by JUnit tests.</p>
+                        <p class="meta built">Java, JUnit, object-oriented design</p>
+                    </div>
+                </li>
+                <li class="entry">
+                    <span class="meta">Linux</span>
+                    <div>
+                        <h3>Environment setup scripts</h3>
+                        <p>My dotfiles plus the scripts that install them. On a fresh Linux install they set up a tiling window manager and the rest of my working environment in one go, so I'm not configuring a new machine by hand.</p>
+                        <p class="meta built">Bash, Linux, Git</p>
+                    </div>
+                </li>
+            </ul>
+            <p class="meta more">The motorsport repositories are private to the team, and the smaller projects aren't public yet. <a href="/contact.html">Ask me</a> if you'd like to see any of the code.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap meta">
+            <span>&copy; 2026 Matthew Bairstow</span>
+            <span><a href="mailto:general@matthewbairstow.dev">general@matthewbairstow.dev</a> &middot; <a href="https://github.com/Matthew-Bairstow">GitHub</a> &middot; <a href="https://www.linkedin.com/in/matthewbairstow/">LinkedIn</a></span>
+        </div>
+    </footer>
+</body>
+</html>

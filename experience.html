@@ -4,18 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Experience and education &middot; Matthew Bairstow</title>
-    <meta name="description" content="Matthew Bairstow's work, volunteering, education and certifications.">
+    <meta name="description" content="Matthew Bairstow's work, volunteering, education and certifications. Also available as a one-page CV.">
+    <link rel="canonical" href="https://matthewbairstow.dev/experience.html">
     <meta property="og:title" content="Experience and education &middot; Matthew Bairstow">
     <meta property="og:description" content="Driverless software at University of Strathclyde Motorsport, MEng Computer Science at Strathclyde, HNC Cyber Security.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://matthewbairstow.dev/experience.html">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,300..700&display=swap">
-    <link rel="stylesheet" href="style.css">
+    <meta property="og:image" content="https://matthewbairstow.dev/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preload" href="/fonts/source-serif-4-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -26,17 +27,19 @@
             <nav class="site-nav" aria-label="Main">
                 <ul>
                     <li><a href="/">About</a></li>
-                    <li><a href="experience.html" aria-current="page">Experience</a></li>
-                    <li><a href="projects.html">Projects</a></li>
-                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="/work.html">Work</a></li>
+                    <li><a href="/experience.html" aria-current="page">Experience</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
     <main id="main" class="wrap">
-        <h1>Experience and education</h1>
-        <p class="lede">Engineering on a student motorsport team, a part-time job, and leading at Scouts since 2022.</p>
+        <h1><span class="print-only">Matthew Bairstow</span><span class="no-print">Experience and education</span></h1>
+        <p class="meta print-only">general@matthewbairstow.dev &middot; matthewbairstow.dev &middot; github.com/Matthew-Bairstow &middot; linkedin.com/in/matthewbairstow</p>
+        <p class="lede">Driverless software on a Formula Student team, alongside an MEng in Computer Science, a part-time job, and leading at Scouts since 2022.</p>
+        <p class="meta no-print"><a href="/cv.pdf">Download as a one-page CV (PDF)</a>. This page also prints as one.</p>
 
         <section aria-labelledby="work">
             <h2 id="work">Work</h2>
@@ -46,8 +49,13 @@
                     <div>
                         <h3>Driverless System Engineer</h3>
                         <p class="org">University of Strathclyde Motorsport, Glasgow</p>
-                        <p>I work on the architecture of the car's driverless system. I also help with the team's marketing and with bringing in sponsors.</p>
-                        <p class="meta built">Python, C++, ROS, CAN</p>
+                        <ul class="plain">
+                            <li>Rebuilt the car's coordinate frame tree to the standard ROS layout so odometry and SLAM stopped competing, in C++ and Python. Merged and still in use. <a class="no-print" href="/driverless-frames.html">Write-up</a></li>
+                            <li>Wrote a GitLab CI pipeline for USiM, the team's simulator: lint, build, a smoke test that runs the simulator, docs and Docker image rebuilds. In review. <a class="no-print" href="/usim-pipeline.html">Write-up</a></li>
+                            <li>Wrote USiM's getting-started guide and README for new members. <a class="no-print" href="/usim-docs.html">Write-up</a></li>
+                            <li>Help with the team's marketing and with bringing in sponsors.</li>
+                        </ul>
+                        <p class="meta built">C++, Python, ROS 2, tf2, Docker, GitLab CI, CAN</p>
                     </div>
                 </li>
                 <li class="entry">
@@ -56,20 +64,6 @@
                         <h3>Colleague (part-time)</h3>
                         <p class="org">Tesco, Glasgow</p>
                         <p>Front-of-store and checkout work. Handling customers and cash accurately when it's busy, and covering for the rest of the team when needed.</p>
-                    </div>
-                </li>
-            </ul>
-        </section>
-
-        <section aria-labelledby="volunteering">
-            <h2 id="volunteering">Volunteering</h2>
-            <ul class="entries">
-                <li class="entry">
-                    <span class="meta">Apr 2022 &ndash; now</span>
-                    <div>
-                        <h3>Group Volunteer</h3>
-                        <p class="org">The Scouts</p>
-                        <p>I help lead the group: planning and running activities, organising team events, and keeping things safe and on track. It's where I learned to lead a room and to explain things clearly to people who don't want to sit still.</p>
                     </div>
                 </li>
             </ul>
@@ -103,31 +97,34 @@
             </ul>
         </section>
 
-        <section aria-labelledby="certs">
-            <h2 id="certs">Certifications</h2>
+        <section aria-labelledby="volunteering">
+            <h2 id="volunteering">Volunteering</h2>
             <ul class="entries">
                 <li class="entry">
-                    <span class="meta">Aug 2025</span>
+                    <span class="meta">Apr 2022 &ndash; now</span>
                     <div>
-                        <h3>StrathEqual: Equality, Diversity and Inclusion</h3>
-                        <p class="org">University of Strathclyde</p>
-                    </div>
-                </li>
-                <li class="entry">
-                    <span class="meta">Aug 2025</span>
-                    <div>
-                        <h3>Tackling Gender-Based Violence</h3>
-                        <p class="org">University of Strathclyde</p>
+                        <h3>Group Volunteer</h3>
+                        <p class="org">The Scouts</p>
+                        <p>I help lead the group: planning and running activities, organising team events, and keeping things safe and on track. It's where I learned to lead a room and to explain things clearly to people who don't want to sit still.</p>
                     </div>
                 </li>
             </ul>
+        </section>
+
+        <section aria-labelledby="skills">
+            <h2 id="skills">Skills</h2>
+            <dl class="skills">
+                <div><dt>Languages</dt><dd>Python, C++, Java, Bash, HTML and CSS</dd></div>
+                <div><dt>Tools</dt><dd>ROS 2, tf2, CAN, Docker, GitLab CI, Git, Linux, JUnit</dd></div>
+                <div><dt>Certifications</dt><dd>StrathEqual: Equality, Diversity and Inclusion; Tackling Gender-Based Violence (University of Strathclyde, Aug 2025)</dd></div>
+            </dl>
         </section>
     </main>
 
     <footer class="site-footer">
         <div class="wrap meta">
             <span>&copy; 2026 Matthew Bairstow</span>
-            <span><a href="mailto:general@matthewbairstow.dev">general@matthewbairstow.dev</a> &middot; <a href="https://github.com/Matthew-Bairstow">GitHub</a></span>
+            <span><a href="mailto:general@matthewbairstow.dev">general@matthewbairstow.dev</a> &middot; <a href="https://github.com/Matthew-Bairstow">GitHub</a> &middot; <a href="https://www.linkedin.com/in/matthewbairstow/">LinkedIn</a></span>
         </div>
     </footer>
 </body>

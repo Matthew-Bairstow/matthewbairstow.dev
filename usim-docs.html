@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Getting new members driving in USiM &middot; Matthew Bairstow</title>
+    <meta name="description" content="The getting-started guide and README Matthew Bairstow wrote for USiM, University of Strathclyde Motorsport's driverless simulator.">
+    <link rel="canonical" href="https://matthewbairstow.dev/usim-docs.html">
+    <meta property="og:title" content="Getting new members driving in USiM">
+    <meta property="og:description" content="Writing the guide that takes a new team member from a fresh clone to driving the simulated car in Foxglove.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://matthewbairstow.dev/usim-docs.html">
+    <meta property="og:image" content="https://matthewbairstow.dev/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preload" href="/fonts/source-serif-4-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap">
+            <a class="name" href="/">Matthew Bairstow</a>
+            <nav class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="/">About</a></li>
+                    <li><a href="/work.html" aria-current="true">Work</a></li>
+                    <li><a href="/experience.html">Experience</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="wrap">
+        <p class="kicker"><a href="/work.html">Work</a> &middot; USiM &middot; Apr 2026</p>
+        <h1>Getting new members driving in USiM</h1>
+        <p class="lede">A simulator nobody can start is no use to a student team, where new members join every year. I rewrote USiM's README and wrote the guide that takes someone from a fresh clone to driving the simulated car.</p>
+
+        <dl class="skills spec">
+            <div><dt>My part</dt><dd>Wrote the guide and README, took the screenshots</dd></div>
+            <div><dt>Tools</dt><dd>Markdown, ROS 2 launch files, Foxglove, dev containers</dd></div>
+            <div><dt>Status</dt><dd>Merged into main, and the source for the docs site in the <a href="/usim-pipeline.html">CI pipeline</a></dd></div>
+        </dl>
+
+        <figure class="fig" aria-labelledby="fig2-cap">
+            <img src="/img/usim-foxglove.png" width="1330" height="819" loading="lazy" alt="Foxglove showing USiM running: on the left the 3D panel settings with the display frame set to map and a list of topics; on the right a 3D view of blue and yellow cones on a grid with the car's wheel frames drawn as arrows.">
+            <figcaption id="fig2-cap"><b>Fig. 2</b> One of the guide's screenshots: USiM in Foxglove with the display frame set to <code>map</code>, showing the whole track in cones and the car's wheel frames.</figcaption>
+        </figure>
+
+        <section aria-labelledby="covers">
+            <h2 id="covers">What the guide covers</h2>
+            <ul class="plain">
+                <li><b>Launching.</b> The three commands to build and start the simulator inside its dev container, and when to use the team's Docker Compose setup instead.</li>
+                <li><b>Changing the run.</b> How launch parameters work, with a worked example: switching to the acceleration event and its track file from the command line.</li>
+                <li><b>Driving it.</b> Adding the team's Foxglove joystick panel, and the one setting that's easy to miss: it has to publish on <code>/cmd</code>, not the default <code>/joystick/cmd</code>.</li>
+                <li><b>Seeing it.</b> Choosing a layout, fixing a car model that appears on its side (set the mesh up-axis to Z-up), and switching the display frame between <code>map</code> for the whole track and <code>cog</code> for the noisy cones the car's perception would see.</li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="where">
+            <h2 id="where">Where it lives</h2>
+            <p>The guide is <code>doc/getting_started.md</code> in the USiM repository, linked from the README I rewrote alongside it. It links out to the team's Notion pages for setup that other repositories share, rather than copying those steps.</p>
+            <p>Once the <a href="/usim-pipeline.html">CI pipeline</a> is merged, the same Markdown is built into a docs site with MkDocs, and a broken link or missing page fails the merge request.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap meta">
+            <span>&copy; 2026 Matthew Bairstow</span>
+            <span><a href="mailto:general@matthewbairstow.dev">general@matthewbairstow.dev</a> &middot; <a href="https://github.com/Matthew-Bairstow">GitHub</a> &middot; <a href="https://www.linkedin.com/in/matthewbairstow/">LinkedIn</a></span>
+        </div>
+    </footer>
+</body>
+</html>
